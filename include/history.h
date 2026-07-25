@@ -10,6 +10,7 @@ void showHistory(FILE **fp);
 void saveHistory(FILE *fp,
                  int hour,
                  int minute,
+                 const char *sender,
                  const char *message);
 
 #endif

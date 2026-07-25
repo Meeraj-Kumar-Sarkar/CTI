@@ -26,12 +26,14 @@ FILE *initializeHistory()
 void saveHistory(FILE *fp,
                  int hour,
                  int minute,
+                 const char *sender,
                  const char *message)
 {
     fprintf(fp,
-            "[%02d:%02d] You : %s\n",
+            "[%02d:%02d] %s : %s\n",
             hour,
             minute,
+            sender,
             message);
 
     fflush(fp);
