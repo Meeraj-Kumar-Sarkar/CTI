@@ -10,7 +10,7 @@
 
 #include "history.h"
 
-FILE *initializeHistory()
+FILE *initializeHistory(void)
 {
 #ifdef _WIN32
     _mkdir("history");
@@ -28,6 +28,11 @@ void saveHistory(FILE *fp,
                  int minute,
                  const char *message)
 {
+    if (fp == NULL)
+    {
+        return;
+    }
+
     fprintf(fp,
             "[%02d:%02d] You : %s\n",
             hour,
@@ -37,18 +42,36 @@ void saveHistory(FILE *fp,
     fflush(fp);
 }
 
+void saveHistoryLine(FILE *fp, const char *line)
+{
+    if (fp == NULL || line == NULL)
+    {
+        return;
+    }
+
+    fprintf(fp, "%s\n", line);
+    fflush(fp);
+}
+
 void showHistory(FILE **fp)
 {
+    if (fp == NULL || *fp == NULL)
+    {
+        return;
+    }
+
     fclose(*fp);
 
     *fp = fopen("history/hist.txt", "r");
-
-    int ch;
-
-    while ((ch = fgetc(*fp)) != EOF)
-        putchar(ch);
-
-    fclose(*fp);
+    if (*fp != NULL)
+    {
+        int ch;
+        while ((ch = fgetc(*fp)) != EOF)
+        {
+            putchar(ch);
+        }
+        fclose(*fp);
+    }
 
     *fp = fopen("history/hist.txt", "a+");
 }

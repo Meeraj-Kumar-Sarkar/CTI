@@ -3,10 +3,10 @@
 
 #include <stdio.h>
 
-void helpCommand();
+void helpCommand(void);
 
-void aboutCommand();
+void aboutCommand(void);
 
-void timeCommand();
+void timeCommand(void);
 
 #endif
